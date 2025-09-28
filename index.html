@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Tale of the Castle Gatekeeper</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        
+        .manga-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .title-panel {
+            background: linear-gradient(45deg, #2c3e50, #4a6741);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .title-panel::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+        
+        .title-panel h1 {
+            font-size: 2.5em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .manga-page {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .panel {
+            border: 3px solid #2c3e50;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .panel:hover {
+            transform: scale(1.02);
+        }
+        
+        .panel-large {
+            grid-column: 1 / -1;
+        }
+        
+        .panel-header {
+            background: #34495e;
+            color: white;
+            padding: 10px 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .panel-content {
+            padding: 20px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .castle {
+            font-size: 4em;
+            margin: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .gatekeeper {
+            font-size: 3em;
+            margin: 10px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .visitor {
+            font-size: 2.5em;
+            margin: 5px;
+            animation: walk 1.5s linear infinite;
+        }
+        
+        @keyframes walk {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(10px); }
+        }
+        
+        .stack-visual {
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            margin: 20px;
+            min-height: 150px;
+            justify-content: flex-start;
+        }
+        
+        .stone {
+            width: 40px;
+            height: 20px;
+            background: linear-gradient(45deg, #8e44ad, #9b59b6);
+            border: 2px solid #6c3483;
+            border-radius: 10px;
+            margin: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8em;
+            animation: stackGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes stackGlow {
+            from { box-shadow: 0 0 5px rgba(142, 68, 173, 0.5); }
+            to { box-shadow: 0 0 15px rgba(142, 68, 173, 0.8); }
+        }
+        
+        .speech-bubble {
+            background: white;
+            border: 3px solid #2c3e50;
+            border-radius: 20px;
+            padding: 15px;
+            position: relative;
+            margin: 10px;
+            max-width: 200px;
+            font-style: italic;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 30px;
+            width: 0;
+            height: 0;
+            border: 15px solid transparent;
+            border-top-color: #2c3e50;
+        }
+        
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 33px;
+            width: 0;
+            height: 0;
+            border: 12px solid transparent;
+            border-top-color: white;
+        }
+        
+        .king-rules {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .process-flow {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .flow-step {
+            text-align: center;
+            padding: 15px;
+            border: 2px dashed #3498db;
+            border-radius: 15px;
+            background: rgba(52, 152, 219, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .flow-step:hover {
+            background: rgba(52, 152, 219, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .arrow {
+            font-size: 2em;
+            color: #3498db;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        .interactive-demo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .demo-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        button {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        button:active {
+            transform: translateY(0px);
+        }
+        
+        .status {
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px 0;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .status.safe {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .status.unsafe {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .analogy-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .analogy-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        
+        .analogy-item .icon {
+            font-size: 2em;
+            margin-right: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .manga-page {
+                grid-template-columns: 1fr;
+            }
+            
+            .interactive-demo {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="manga-container">
+        <div class="title-panel">
+            <h1>🏰 The Tale of the Castle Gatekeeper 🏰</h1>
+            <p>A Manga-Style Journey Through Context-Free Languages & Pushdown Automata</p>
+        </div>
+        
+        <div class="manga-page">
+            <!-- Panel 1: Introduction -->
+            <div class="panel panel-large">
+                <div class="panel-header">📖 Chapter 1: The Magical Kingdom</div>
+                <div class="panel-content">
+                    <div class="castle">🏰</div>
+                    <p style="text-align: center; font-size: 1.2em; line-height: 1.6;">
+                        Long ago, in a magical kingdom, there stood a magnificent castle guarded by a wise gatekeeper...
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Panel 2: The Gatekeeper -->
+            <div class="panel">
+                <div class="panel-header">👨‍💼 The Wise Gatekeeper</div>
+                <div class="panel-content">
+                    <div class="gatekeeper">🧙‍♂️</div>
+                    <div class="speech-bubble">
+                        "I guard this castle with my stack of magical stones!"
+                    </div>
+                    <div class="stack-visual" id="staticStack">
+                        <div class="stone">A</div>
+                        <div class="stone">A</div>
+                        <div class="stone">Z₀</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel 3: The Rules -->
+            <div class="panel">
+                <div class="panel-header">👑 The King's Decree</div>
+                <div class="panel-content">
+                    <div style="font-size: 3em;">👑</div>
+                    <div class="king-rules">
+                        "Every visitor who enters with a golden coin must also leave and return it!"
+                    </div>
+                    <p><strong>CFG Rule:</strong> S → aSb | ε</p>
+                </div>
+            </div>
+            
+            <!-- Panel 4: The Process -->
+            <div class="panel panel-large">
+                <div class="panel-header">⚡ The Magical Process</div>
+                <div class="panel-content">
+                    <div class="process-flow">
+                        <div class="flow-step">
+                            <div style="font-size: 2em;">🚶‍♂️💰</div>
+                            <p><strong>Visitor Enters</strong><br>with coin 'a'</p>
+                        </div>
+                        <div class="arrow">➡️</div>
+                        <div class="flow-step">
+                            <div style="font-size: 2em;">🧙‍♂️📚</div>
+                            <p><strong>Gatekeeper</strong><br>adds stone 'A'</p>
+                        </div>
+                        <div class="arrow">➡️</div>
+                        <div class="flow-step">
+                            <div style="font-size: 2em;">🚶‍♂️💸</div>
+                            <p><strong>Visitor Leaves</strong><br>returns coin 'b'</p>
+                        </div>
+                        <div class="arrow">➡️</div>
+                        <div class="flow-step">
+                            <div style="font-size: 2em;">🧙‍♂️🗑️</div>
+                            <p><strong>Gatekeeper</strong><br>removes stone</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel 5: Interactive Demo -->
+            <div class="panel panel-large">
+                <div class="panel-header">🎮 Interactive Castle Demo</div>
+                <div class="panel-content">
+                    <div class="interactive-demo">
+                        <div class="demo-controls">
+                            <h3>Castle Actions:</h3>
+                            <button onclick="addVisitor()">🚶‍♂️💰 Visitor Enters (a)</button>
+                            <button onclick="removeVisitor()">🚶‍♂️💸 Visitor Leaves (b)</button>
+                            <button onclick="checkCastle()">🔍 Check Castle Safety</button>
+                            <button onclick="resetCastle()">🔄 Reset Castle</button>
+                            
+                            <div class="status" id="castleStatus">Castle is Safe! 🛡️</div>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <h3>Gatekeeper's Stack</h3>
+                            <div class="stack-visual" id="dynamicStack">
+                                <div class="stone" style="background: linear-gradient(45deg, #34495e, #2c3e50);">Z₀</div>
+                            </div>
+                            <p id="stackInfo">Stack has only Z₀ - Castle is balanced!</p>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <h3>Current String</h3>
+                            <div style="font-size: 1.5em; font-family: monospace; background: #ecf0f1; padding: 15px; border-radius: 10px; margin: 10px;" id="currentString">ε</div>
+                            <p>Input sequence so far</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel 6: The Analogy -->
+            <div class="panel panel-large">
+                <div class="panel-header">🔗 The Grand Analogy</div>
+                <div class="panel-content">
+                    <div class="analogy-box">
+                        <h3 style="text-align: center; margin-bottom: 20px;">Story Elements ↔ Computer Science Concepts</h3>
+                        
+                        <div class="analogy-item">
+                            <div class="icon">👑</div>
+                            <div>
+                                <strong>King's Rules (CFG)</strong><br>
+                                Define the valid patterns of behavior - the grammar that describes balanced entry and exit
+                            </div>
+                        </div>
+                        
+                        <div class="analogy-item">
+                            <div class="icon">🧙‍♂️</div>
+                            <div>
+                                <strong>Gatekeeper with Stack (PDA)</strong><br>
+                                Practically enforces the rules using memory to track state
+                            </div>
+                        </div>
+                        
+                        <div class="analogy-item">
+                            <div class="icon">🚶‍♂️💰</div>
+                            <div>
+                                <strong>Visitor Entering (Symbol 'a')</strong><br>
+                                Input that requires tracking - pushes to stack
+                            </div>
+                        </div>
+                        
+                        <div class="analogy-item">
+                            <div class="icon">🚶‍♂️💸</div>
+                            <div>
+                                <strong>Visitor Leaving (Symbol 'b')</strong><br>
+                                Input that balances previous entry - pops from stack
+                            </div>
+                        </div>
+                        
+                        <div class="analogy-item">
+                            <div class="icon">📚</div>
+                            <div>
+                                <strong>Stack of Stones</strong><br>
+                                Memory mechanism that tracks nested or balanced structures
+                            </div>
+                        </div>
+                        
+                        <div class="analogy-item">
+                            <div class="icon">🛡️</div>
+                            <div>
+                                <strong>Castle Safety</strong><br>
+                                Acceptance condition - string belongs to the language L = {aⁿbⁿ | n ≥ 0}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let stack = ['Z₀'];
+        let currentStringValue = '';
+
+        function updateDisplay() {
+            const stackElement = document.getElementById('dynamicStack');
+            const statusElement = document.getElementById('castleStatus');
+            const stringElement = document.getElementById('currentString');
+            const stackInfoElement = document.getElementById('stackInfo');
+            
+            // Update stack visual
+            stackElement.innerHTML = '';
+            stack.forEach((item, index) => {
+                const stone = document.createElement('div');
+                stone.className = 'stone';
+                stone.textContent = item;
+                
+                if (item === 'Z₀') {
+                    stone.style.background = 'linear-gradient(45deg, #34495e, #2c3e50)';
+                } else {
+                    stone.style.background = 'linear-gradient(45deg, #8e44ad, #9b59b6)';
+                }
+                
+                stackElement.appendChild(stone);
+            });
+            
+            // Update current string
+            stringElement.textContent = currentStringValue || 'ε';
+            
+            // Update stack info
+            stackInfoElement.textContent = `Stack has ${stack.length} item(s): [${stack.join(', ')}]`;
+            
+            // Update status (but don't auto-check)
+            if (statusElement.textContent.includes('Safe') || statusElement.textContent.includes('Unsafe')) {
+                // Keep current status until manual check
+            }
+        }
+
+        function addVisitor() {
+            stack.push('A');
+            currentStringValue += 'a';
+            updateDisplay();
+            
+            // Show animation effect
+            const gatekeeper = document.querySelector('.gatekeeper');
+            gatekeeper.style.animation = 'none';
+            setTimeout(() => {
+                gatekeeper.style.animation = 'bounce 2s ease-in-out infinite';
+            }, 10);
+        }
+
+        function removeVisitor() {
+            if (stack.length > 1) { // Don't remove Z₀
+                stack.pop();
+                currentStringValue += 'b';
+                updateDisplay();
+            } else {
+                alert("🚫 No visitors to remove! (Stack only has Z₀)");
+            }
+        }
+
+        function checkCastle() {
+            const statusElement = document.getElementById('castleStatus');
+            
+            if (stack.length === 1 && stack[0] === 'Z₀') {
+                statusElement.textContent = "Castle is Safe! 🛡️ (Balanced)";
+                statusElement.className = "status safe";
+            } else {
+                statusElement.textContent = "Castle is Unsafe! ⚠️ (Unbalanced)";
+                statusElement.className = "status unsafe";
+            }
+        }
+
+        function resetCastle() {
+            stack = ['Z₀'];
+            currentStringValue = '';
+            updateDisplay();
+            
+            const statusElement = document.getElementById('castleStatus');
+            statusElement.textContent = "Castle Reset! 🔄";
+            statusElement.className = "status";
+        }
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>
